@@ -1,0 +1,131 @@
+/* Variables and base rules */
+:root {
+  --max-width: 1000px;
+  --gap: 24px;
+  --bg: #ffffff;
+  --muted: #6b7280;
+  --accent: #ff6565;
+  --accent-contrast: #fff;
+  --btn-bg: #111827;
+  --radius: 8px;
+  --container-padding: 20px;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+    Arial;
+}
+
+/* What we do section */
+.what-we-do {
+  padding: 56px 0;
+}
+.section-head {
+  text-align: center;
+  margin-bottom: 32px;
+}
+.section-head h2 {
+  font-size: 1.6rem;
+  margin-bottom: 6px;
+}
+.section-head .lede {
+  color: var(--muted);
+  max-width: 64ch;
+  margin: 0 auto;
+}
+
+/* Features grid */
+.features {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+
+/* Feature card (generic, reusable) */
+.feature-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, 0.04);
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+.feature-card:hover,
+.feature-card:active {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 32px rgba(15, 23, 42, 0.08);
+}
+
+/* Icon circle */
+.icon-wrap {
+  width: 72px;
+  height: 72px;
+  margin: 0 auto 12px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 101, 101, 0.08),
+    rgba(255, 101, 101, 0.02)
+  );
+  color: var(--accent);
+  font-size: 28px;
+}
+
+/* Use the provided icon font - ensure holberton-school-icon.css defines the font-family */
+.holberton-icon {
+  /* the font-family name should match the one in holberton-school-icon.css */
+  font-family: "holberton", sans-serif;
+  display: inline-block;
+  vertical-align: middle;
+  /* fallback sizing */
+  font-size: 28px;
+  line-height: 1;
+}
+
+/* Feature text */
+.feature-card h3 {
+  margin: 8px 0;
+  font-size: 1.05rem;
+}
+.feature-card p {
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+
+/* Reuse interaction rules */
+.main-nav a:hover,
+.main-nav a:active {
+  color: var(--accent);
+}
+.btn:hover,
+.btn:active {
+  opacity: 0.9;
+}
+
+/* Responsive: collapse to one column at 480px and below */
+@media (max-width: 480px) {
+  .features {
+    grid-template-columns: 1fr;
+  }
+  .feature-card {
+    text-align: left;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  .icon-wrap {
+    flex: 0 0 56px;
+    width: 56px;
+    height: 56px;
+    font-size: 22px;
+  }
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

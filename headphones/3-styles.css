@@ -1,0 +1,159 @@
+/* ...existing code... (reset, variables, base, header, hero, features, results styles) */
+
+/* Contact section */
+.contact-section {
+  padding: 56px 0;
+}
+.contact-section .section-head {
+  text-align: center;
+  margin-bottom: 24px;
+}
+.contact-section .section-head h2 {
+  font-size: 1.6rem;
+  margin-bottom: 6px;
+}
+.contact-section .lede {
+  color: var(--muted);
+  max-width: 64ch;
+  margin: 0 auto 8px;
+}
+
+/* Form layout */
+.contact-form {
+  max-width: 820px;
+  margin: 0 auto;
+  display: grid;
+  gap: 14px;
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(16, 24, 40, 0.04);
+}
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.form-row label {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #111827;
+}
+.form-row input[type="text"],
+.form-row input[type="email"],
+.form-row textarea {
+  border: 1px solid #e6e6e6;
+  padding: 12px 14px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  background: #fff;
+  transition: box-shadow 160ms ease, transform 160ms ease,
+    border-color 160ms ease;
+  outline: none;
+}
+
+/* focus state */
+.form-row input:focus,
+.form-row textarea:focus {
+  border-color: var(--accent);
+  box-shadow: 0 6px 18px rgba(255, 101, 101, 0.08);
+  transform: translateY(-2px);
+}
+
+/* inline checkbox row */
+.form-inline {
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+}
+.checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+.checkbox input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+}
+
+/* submit button reuse */
+.btn.primary {
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: var(--btn-bg);
+  color: var(--accent-contrast);
+  border: none;
+  cursor: pointer;
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+.btn.primary:hover,
+.btn.primary:active {
+  opacity: 0.9;
+  transform: translateY(-2px);
+}
+
+/* small note under form */
+.form-note {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-top: 6px;
+  text-align: center;
+}
+
+/* Accessibility: show required fields */
+input:required,
+textarea:required {
+  box-shadow: 0 0 0 3px rgba(255, 101, 101, 0.02);
+}
+
+/* Responsive: mobile layout at 480px and below */
+@media (max-width: 480px) {
+  .contact-section {
+    padding: 28px 0;
+  }
+  .contact-form {
+    padding: 14px;
+  }
+  .contact-form {
+    grid-template-columns: 1fr;
+  }
+  .form-inline {
+    flex-direction: row;
+    gap: 10px;
+  }
+  .form-row input,
+  .form-row textarea {
+    font-size: 0.95rem;
+  }
+  .btn.primary {
+    width: 100%;
+  }
+}
+
+/* Subtle animation for focus-visible */
+@media (prefers-reduced-motion: no-preference) {
+  .form-row input:focus-visible,
+  .form-row textarea:focus-visible {
+    animation: pop 240ms ease;
+  }
+  @keyframes pop {
+    from {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-2px) scale(1.002);
+    }
+    to {
+      transform: translateY(0);
+    }
+  }
+}
+
+/* Reduced-motion fallback */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

@@ -1,0 +1,149 @@
+/* --- Animations for items row --- */
+
+/* gentle float/bob for subtle continuous motion */
+@keyframes float {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-6px) rotate(-0.5deg);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+/* slight pop for entrance */
+@keyframes pop-in {
+  0% {
+    transform: scale(0.96);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.02);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* wobble used on hover for playful effect */
+@keyframes wobble {
+  0% {
+    transform: rotate(0deg);
+  }
+  25% {
+    transform: rotate(-2deg);
+  }
+  50% {
+    transform: rotate(2deg);
+  }
+  75% {
+    transform: rotate(-1deg);
+  }
+  100% {
+    transform: rotate(0deg);
+  }
+}
+
+/* Apply entrance pop + continuous float to feature cards */
+.features.animate-row .feature-card {
+  animation: pop-in 460ms cubic-bezier(0.2, 0.9, 0.3, 1) both,
+    float 6s ease-in-out 800ms infinite;
+  will-change: transform, opacity;
+}
+
+/* Stagger features entrance and float using nth-child */
+.features.animate-row .feature-card:nth-child(1) {
+  animation-delay: 0ms, 800ms;
+}
+.features.animate-row .feature-card:nth-child(2) {
+  animation-delay: 120ms, 900ms;
+}
+.features.animate-row .feature-card:nth-child(3) {
+  animation-delay: 240ms, 1000ms;
+}
+
+/* Results cards: entrance + subtle scale/rotate float */
+.results-grid.animate-row .result-card {
+  animation: pop-in 520ms cubic-bezier(0.2, 0.9, 0.3, 1) both,
+    float 7s ease-in-out 900ms infinite;
+  will-change: transform, opacity;
+}
+
+/* Stagger results */
+.results-grid.animate-row .result-card:nth-child(1) {
+  animation-delay: 0ms, 900ms;
+}
+.results-grid.animate-row .result-card:nth-child(2) {
+  animation-delay: 140ms, 1000ms;
+}
+.results-grid.animate-row .result-card:nth-child(3) {
+  animation-delay: 280ms, 1100ms;
+}
+
+/* Hover interactions: stronger and immediate */
+.feature-card:hover,
+.feature-card:active {
+  transform: translateY(-10px) scale(1.04) rotate(-0.8deg);
+  box-shadow: 0 22px 40px rgba(15, 23, 42, 0.12);
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+/* result-card hover */
+.result-card:hover,
+.result-card:active {
+  transform: translateY(-10px) scale(1.03) rotate(0.6deg);
+  box-shadow: 0 22px 40px rgba(15, 23, 42, 0.12);
+}
+
+/* Icon subtle rotation on hover for features */
+.feature-card:hover .icon-wrap,
+.feature-card:active .icon-wrap {
+  transform: rotate(-8deg) scale(1.03);
+  transition: transform 260ms cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+/* Slight pulse on result-number for emphasis */
+.result-card .result-number {
+  display: inline-block;
+  transition: transform 220ms ease, opacity 220ms ease;
+}
+.result-card:hover .result-number,
+.result-card:active .result-number {
+  transform: scale(1.06);
+  opacity: 0.98;
+}
+
+/* Keep interaction rules consistent */
+.main-nav a:hover,
+.main-nav a:active {
+  color: var(--accent);
+}
+.btn:hover,
+.btn:active {
+  opacity: 0.9;
+}
+
+/* Mobile adjustments: reduce motion intensity on small screens */
+@media (max-width: 480px) {
+  .features.animate-row .feature-card,
+  .results-grid.animate-row .result-card {
+    animation: pop-in 420ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+    /* disable continuous float on small screens */
+  }
+}
+
+/* Respect user preference for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .features.animate-row .feature-card,
+  .results-grid.animate-row .result-card,
+  .feature-card:hover .icon-wrap,
+  .result-card .result-number {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
+  }
+}

@@ -1,0 +1,143 @@
+/* ...existing code... (reset, variables, base, header, hero, features, results, contact styles) */
+
+/* Extended footer styles */
+.site-footer--extended {
+  background: #fafafa;
+  border-top: 1px solid #eee;
+  color: #111827;
+  padding-top: 40px;
+}
+.footer-top {
+  display: grid;
+  grid-template-columns: 1fr 160px 160px 200px;
+  gap: 20px;
+  padding: 36px 0;
+  align-items: start;
+}
+.footer-col h3,
+.footer-col h4 {
+  margin: 0 0 8px 0;
+  font-size: 1rem;
+}
+.footer-col p.muted {
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+/* Newsletter form */
+.newsletter-form {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+.newsletter-form input[type="email"] {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid #e6e6e6;
+  background: #fff;
+  flex: 1 1 auto;
+}
+.newsletter-form .btn {
+  padding: 10px 14px;
+  border-radius: 8px;
+}
+
+/* Footer lists */
+.footer-col ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 8px;
+}
+.footer-col a {
+  color: inherit;
+  text-decoration: none;
+}
+.footer-col a:hover,
+.footer-col a:active {
+  color: var(--accent);
+}
+
+/* Contact / social */
+.footer-contact address {
+  font-style: normal;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+.social {
+  display: flex;
+  gap: 8px;
+}
+.social-link {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #fff;
+  color: #111;
+  text-decoration: none;
+  box-shadow: 0 6px 14px rgba(16, 24, 40, 0.04);
+}
+.social-link:hover,
+.social-link:active {
+  color: var(--accent);
+  transform: translateY(-3px);
+}
+
+/* Footer bottom */
+.footer-bottom {
+  border-top: 1px solid #eee;
+  padding: 14px 0;
+  margin-top: 18px;
+}
+.footer-bottom-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+/* Reuse interaction rules */
+.main-nav a:hover,
+.main-nav a:active {
+  color: var(--accent);
+}
+.btn:hover,
+.btn:active {
+  opacity: 0.9;
+}
+
+/* Responsive: collapse footer at 480px and below */
+@media (max-width: 480px) {
+  .footer-top {
+    grid-template-columns: 1fr;
+    padding: 20px 0;
+  }
+  .newsletter-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .newsletter-form input[type="email"],
+  .newsletter-form .btn {
+    width: 100%;
+  }
+  .footer-bottom-inner {
+    flex-direction: column;
+    gap: 8px;
+    text-align: center;
+  }
+  .footer-col {
+    text-align: left;
+  }
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

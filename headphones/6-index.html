@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Headphones — Our results (CSS pentagons)</title>
+    <link rel="stylesheet" href="6-styles.css" />
+    <link rel="stylesheet" href="holberton-school-icon.css" />
+  </head>
+  <body>
+    <!-- ...existing code... (header, hero, "What we do..." section) -->
+
+    <!-- Our results (pentagon graphics drawn with CSS) -->
+    <section class="our-results">
+      <div class="container">
+        <header class="section-head">
+          <h2>Our results</h2>
+          <p class="lede">
+            Numbers and milestones that reflect our commitment to quality and
+            users.
+          </p>
+        </header>
+
+        <div class="results-grid">
+          <article class="result-card">
+            <div class="result-graphic" role="img" aria-label="Active users">
+              <!-- Pure CSS pentagon -->
+              <div class="pentagon" aria-hidden="true">
+                <span class="pentagon-inner" aria-hidden="true"></span>
+              </div>
+            </div>
+            <h3>Active users</h3>
+            <p>
+              1.2M listeners enjoying our sound each month across devices and
+              platforms.
+            </p>
+          </article>
+
+          <article class="result-card">
+            <div
+              class="result-graphic"
+              role="img"
+              aria-label="Customer satisfaction"
+            >
+              <div class="pentagon pentagon--accent" aria-hidden="true">
+                <span class="pentagon-inner" aria-hidden="true"></span>
+              </div>
+            </div>
+            <h3>Customer satisfaction</h3>
+            <p>
+              98% satisfaction driven by comfort, battery life and audio
+              performance.
+            </p>
+          </article>
+
+          <article class="result-card">
+            <div
+              class="result-graphic"
+              role="img"
+              aria-label="Warranty and support"
+            >
+              <div class="pentagon pentagon--muted" aria-hidden="true">
+                <span class="pentagon-inner" aria-hidden="true"></span>
+              </div>
+            </div>
+            <h3>Warranty & support</h3>
+            <p>
+              5 years of warranty and responsive support keeping users listening
+              longer.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ...existing code... (contact, footer) -->
+  </body>
+</html>

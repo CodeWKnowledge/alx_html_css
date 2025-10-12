@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Headphones — Contact</title>
+    <link rel="stylesheet" href="3-styles.css" />
+    <link rel="stylesheet" href="holberton-school-icon.css" />
+  </head>
+  <body>
+    <!-- ...existing code... (header, hero, "What we do...", "Our results") -->
+
+    <!-- Contact us -->
+    <section class="contact-section">
+      <div class="container">
+        <header class="section-head">
+          <h2>Contact us</h2>
+          <p class="lede">
+            Have a question or feedback? Drop us a message and we'll reply as
+            soon as possible.
+          </p>
+        </header>
+
+        <form class="contact-form" action="#" method="post" novalidate>
+          <div class="form-row">
+            <label for="name">Name</label>
+            <input
+              id="name"
+              name="name"
+              type="text"
+              required
+              placeholder="Your full name"
+            />
+          </div>
+
+          <div class="form-row">
+            <label for="email">Email</label>
+            <input
+              id="email"
+              name="email"
+              type="email"
+              required
+              placeholder="you@example.com"
+            />
+          </div>
+
+          <div class="form-row">
+            <label for="subject">Subject</label>
+            <input
+              id="subject"
+              name="subject"
+              type="text"
+              placeholder="Order / Support / Feedback"
+            />
+          </div>
+
+          <div class="form-row">
+            <label for="message">Message</label>
+            <textarea
+              id="message"
+              name="message"
+              rows="6"
+              required
+              placeholder="Tell us about your experience..."
+            ></textarea>
+          </div>
+
+          <div class="form-row form-inline">
+            <label class="checkbox">
+              <input type="checkbox" name="newsletter" />
+              <span>Subscribe to product updates</span>
+            </label>
+          </div>
+
+          <div class="form-row">
+            <button type="submit" class="btn primary">Send message</button>
+          </div>
+
+          <!-- Simple client-side success message placeholder (no JS required) -->
+          <p class="form-note">
+            We respond within 48 hours. Please check your spam folder.
+          </p>
+        </form>
+      </div>
+    </section>
+
+    <!-- ...existing code... (footer) -->
+  </body>
+</html>

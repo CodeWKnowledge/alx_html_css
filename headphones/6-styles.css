@@ -1,0 +1,113 @@
+/* CSS Document */
+
+/* Reset, variables, base, header, hero, features, results styles */
+
+/* Replace/augment result-graphic with CSS pentagons (no images) */
+.result-graphic {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+/* Base pentagon shape using clip-path (upright regular-ish pentagon) */
+.pentagon {
+  /* size tuned to previous design's numeric graphic */
+  width: 84px;
+  height: 84px;
+  display: grid;
+  place-items: center;
+  /* approximate regular pentagon */
+  clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+  -webkit-clip-path: polygon(50% 0%, 100% 38%, 82% 100%, 18% 100%, 0% 38%);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 101, 101, 0.1),
+    rgba(255, 101, 101, 0.02)
+  );
+  color: var(--accent);
+  position: relative;
+  box-shadow: 0 10px 24px rgba(16, 24, 40, 0.06);
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+/* Inner smaller pentagon to create a subtle facet / depth */
+.pentagon-inner {
+  width: 56%;
+  height: 56%;
+  background: rgba(255, 255, 255, 0.85);
+  clip-path: inherit;
+  -webkit-clip-path: inherit;
+  border-radius: 2px;
+  box-shadow: inset 0 -6px 14px rgba(255, 101, 101, 0.04);
+  display: block;
+}
+
+/* Variants so the same component can be reused with color tweaks */
+.pentagon--accent {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 101, 101, 0.14),
+    rgba(255, 101, 101, 0.03)
+  );
+}
+.pentagon--muted {
+  background: linear-gradient(
+    180deg,
+    rgba(16, 24, 40, 0.04),
+    rgba(16, 24, 40, 0.01)
+  );
+  color: #111827;
+}
+.pentagon--muted .pentagon-inner {
+  background: rgba(255, 255, 255, 0.92);
+}
+
+/* Add number overlay (optional) — placed with absolute centering if desired */
+.result-number {
+  position: absolute;
+  font-weight: 800;
+  color: currentColor;
+  pointer-events: none;
+}
+
+/* Hover effect (reuses component interactions) */
+.result-card:hover .pentagon,
+.result-card:active .pentagon {
+  transform: translateY(-6px) scale(1.03);
+  box-shadow: 0 20px 40px rgba(16, 24, 40, 0.09);
+}
+
+/* Keep existing result-card typography/spacing (reusing earlier definitions) */
+
+/* Responsive: collapse grid to single column at 480px and adjust pentagon size */
+@media (max-width: 480px) {
+  .results-grid {
+    grid-template-columns: 1fr;
+  }
+  .result-card {
+    flex-direction: row;
+    align-items: center;
+    gap: 16px;
+    text-align: left;
+  }
+  .result-graphic {
+    margin: 0;
+  }
+  .pentagon {
+    width: 64px;
+    height: 64px;
+  }
+  .pentagon-inner {
+    width: 60%;
+    height: 60%;
+  }
+}
+
+/* Respect reduced-motion preference */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
